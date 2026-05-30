@@ -1,0 +1,465 @@
+/* ====================== */
+/*      estilos.css       */
+/* ====================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+
+background-image:url("Imagenes/images.jpg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+min-height:100vh;
+overflow-x:hidden;
+position:relative;
+
+}
+
+
+
+/* FONDO ANIMADO */
+
+/*background:linear-gradient(
+-45deg,*/
+/*#004ef8,
+#01c0ad,
+#ff0000,
+#06b6d4
+)/*
+
+background-size:400% 400%;
+animation:fondoAnimado 12s ease infinite;
+min-height:100vh;
+overflow-x:hidden;
+position:relative;*/
+body{
+margin:0;
+padding:0;
+font-family:'Poppins', sans-serif;
+
+background-image:url("Imagenes/1929225.jpg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+min-height:100vh;
+}
+
+/* ====================== */
+/*   ANIMACION FONDO      */
+/* ====================== */
+
+/*@keyframes fondoAnimado{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* ====================== */
+/*   BURBUJAS FLOTANTES   */
+/* ====================== */
+
+/*body::before,
+body::after{
+content:"";
+position:fixed;
+width:450px;
+height:450px;
+border-radius:50%;
+background:rgba(255,255,255,0.15);
+filter:blur(90px);
+z-index:-1;
+animation:mover 10s infinite alternate;*/
+
+
+
+/* IZQUIERDA */
+
+body::before{
+top:-120px;
+left:-120px;
+
+}
+
+/* DERECHA */
+
+body::after{
+bottom:-120px;
+right:-120px;
+animation-duration:14s;
+
+}
+
+/* MOVIMIENTO */
+
+@keyframes mover{
+
+0%{
+transform:translateY(0px) translateX(0px);
+}
+
+100%{
+transform:translateY(50px) translateX(40px);
+}
+
+}
+
+/* ====================== */
+/*        HEADER          */
+/* ====================== */
+
+.header{
+width:100%;
+height:160px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+
+}
+
+/* LOGO */
+
+.logo{
+width:140px;
+position:absolute;
+left:25px;
+}
+
+/* ANIMACION LOGO */
+
+@keyframes flotar{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+/* TITULO */
+
+.titulo{
+
+text-align:center;
+
+}
+
+.titulo h1{
+font-size:38px;
+color:rgb(122, 223, 248);
+letter-spacing:2px;
+text-shadow:
+0 0 10px rgba(250, 148, 148, 0);
+
+}
+
+.titulo p{
+margin-top:8px;
+font-size:18px;
+color:#f3f4f600;
+
+}
+
+/* ====================== */
+/*      CONTENEDOR        */
+/* ====================== */
+
+.contenedor{
+width:100%;
+padding:50px 0;
+display:flex;
+flex-direction:column;
+gap:25px;
+
+}
+
+/* LINKS */
+
+.link{
+
+text-decoration:none;
+
+}
+
+/* ====================== */
+/*       TARJETAS         */
+/* ====================== */
+
+.tarjeta{
+width:90%;
+max-width:780px;
+min-height:110px;
+
+/* IZQUIERDA */
+margin-left:40px;
+
+background:rgba(6, 48, 95, 0.849);
+backdrop-filter:blur(10px);
+
+display:flex;
+align-items:center;
+gap:25px;
+padding:20px 30px;
+
+clip-path:polygon(
+0 0,
+92% 0,
+100% 50%,
+92% 100%,
+0 100%,
+5% 50%
+);
+
+border-left:8px solid white;
+
+box-shadow:
+0 4px 12px rgba(0,0,0,0.15);
+
+transition:0.35s;
+position:relative;
+overflow:hidden;
+}
+
+/* EFECTO BRILLO */
+
+.tarjeta::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(
+90deg,
+transparent,
+rgba(32, 0, 212, 0.966),
+transparent
+);
+transition:0.7s;
+
+}
+
+/* HOVER */
+
+.tarjeta:hover{
+transform:
+translateX(12px)
+scale(1.02);
+background:rgba(255,255,255,0.28);
+box-shadow:
+0 8px 18px rgba(0,0,0,0.2);
+
+}
+
+.tarjeta:hover::before{
+left:100%;
+
+}
+
+/* ====================== */
+/*         LOGOS          */
+/* ====================== */
+
+.logo-materia{
+width:65px;
+height:65px;
+object-fit:cover;
+border-radius:15px;
+transition:0.35s;
+
+}
+
+/* ANIMACION LOGO */
+
+.tarjeta:hover .logo-materia{
+
+transform:
+scale(1.08)
+rotate(5deg);
+
+}
+
+/* ====================== */
+/*         TEXTOS         */
+/* ====================== */
+
+.texto h2{
+font-size:24px;
+color:rgb(247, 0, 0);
+margin-bottom:5px;
+
+}
+
+.texto p{
+font-size:14px;
+color:#b2f300;
+
+}
+
+/* ====================== */
+/*       RESPONSIVE       */
+/* ====================== */
+
+@media(max-width:850px){
+
+.logo{
+width:100px;
+
+}
+
+.titulo h1{
+font-size:26px;
+
+}
+
+.tarjeta{
+width:92%;
+margin-left:15px;
+height:auto;
+padding:20px;
+
+}
+
+.texto h2{
+font-size:18px;
+
+}
+
+}
+@media(max-width:768px){ 
+
+.header{
+height:auto;
+padding:20px;
+flex-direction:column;
+text-align:center;
+}
+
+.logo{
+position:static;
+margin-bottom:15px;
+width:90px;
+}
+
+.titulo h1{
+font-size:22px;
+}
+
+.tarjeta{
+width:95%;
+padding:18px;
+gap:15px;
+clip-path:none;
+}
+
+.logo-materia{
+width:55px;
+height:55px;
+}
+
+.texto h2{
+font-size:18px;
+}
+
+.texto p{
+font-size:13px;
+}
+
+}
+/* ========================= */
+/*      PDF CENTRADO         */
+/* ========================= */
+
+.pdf-container{
+
+width:90%;
+max-width:1000px;
+height:700px;
+
+margin:50px auto;
+
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+
+border-radius:25px;
+padding:20px;
+
+box-shadow:0 8px 20px rgba(0,0,0,0.25);
+
+}
+.pdf-container iframe{
+
+width:100%;
+height:100%;
+
+border:none;
+border-radius:20px;
+
+}
+/* ========================= */
+/*       BOTON INICIO        */
+/* ========================= */
+
+.boton-inicio{
+
+display:flex;
+justify-content:center;
+margin-bottom:40px;
+
+}
+
+.boton-inicio a{
+
+text-decoration:none;
+background:white;
+color:black;
+
+padding:15px 35px;
+
+border-radius:15px;
+
+font-weight:bold;
+
+transition:0.3s;
+
+}
+
+.boton-inicio a:hover{
+
+transform:scale(1.05);
+
+}
